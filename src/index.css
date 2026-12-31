@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #FDF4EE;
+  --color-parchment: #F7E8C8;
+  --color-blush: #FBD9DC;
+  --color-rose: #E5466F;
+  --color-crimson: #C41E56;
+  --color-plum: #2E0A1C;
+  --color-gold: #D9A441;
+  --color-ink: #4A1826;
+
+  --font-script: "Great Vibes", cursive;
+  --font-heading: "Fredoka", sans-serif;
+  --font-body: "Itim", cursive, sans-serif;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    min-height: 100dvh;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-body);
+    color: var(--color-ink);
+    background-color: var(--color-cream);
+    overscroll-behavior: none;
+  }
+}
+
+.scene-shell {
+  min-height: 100dvh;
+  height: 100dvh;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+.paper-grain {
+  background-image: radial-gradient(rgba(74, 24, 38, 0.04) 1px, transparent 0);
+  background-size: 16px 16px;
+}
+
+.frosted-card {
+  background: rgba(253, 244, 238, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(217, 164, 65, 0.25);
+  border-radius: 20px;
+  box-shadow: 0 12px 32px -8px rgba(74, 24, 38, 0.14);
+}
+
+.gold-underline {
+  position: relative;
+  display: inline-block;
+}
+
+.gold-underline::after {
+  content: "";
+  position: absolute;
+  left: -2%;
+  right: -2%;
+  bottom: -4px;
+  height: 4px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.15s !important;
+    scroll-behavior: auto !important;
+  }
+}
